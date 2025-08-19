@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Registrarse</title>
+    <link rel="stylesheet" href="{% static 'academica/css/estilo.css' %}">
+</head>
+<body>
+    <main class="login-container">
+        <section class="login-box">
+            <h1 class="login-title">Registro</h1>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="login-button">Crear Cuenta</button>
+            </form>
+
+            <p>¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi Universidad{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'academica/css/estilos.css' %}">
+</head>
+<body>
+    <nav>
+        <div><strong>Mi Universidad</strong></div>
+        <div>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'cursos' %}">Cursos</a>
+            <a href="{% url 'docentes' %}">Docentes</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block contenido %}
+        {% endblock %}
+    </div>
+</body>
+</html>

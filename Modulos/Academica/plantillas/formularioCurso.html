@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Curso</title>
+    <link rel="stylesheet" href="{% static 'Academica/css/estilo.css' %}">
+</head>
+<body class="carrera-page">  {# Usamos la misma clase para aplicar el estilo común #}
+
+    <nav>
+        <div class="logo">
+            <h1>Mi Universidad</h1>
+        </div>
+        <ul class="menu">
+            <li><a href="{% url 'registrarCarrera' %}">Carrera</a></li>
+            <li><a href="{% url 'registrarEstudiante' %}">Estudiante</a></li>
+            <li><a href="{% url 'registrarCurso' %}">Curso</a></li>
+            <li><a href="{% url 'registrarMatricula' %}">Matrícula</a></li>
+        </ul>
+    </nav>
+
+    <main class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            <h2>Registro de Curso</h2>
+
+            <div class="form-group">
+                <label for="codigo">Código:</label>
+                <input type="text" name="codigo" id="codigo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" name="nombre" id="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="creditos">Créditos:</label>
+                <input type="number" name="creditos" id="creditos" required min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="docente">Docente:</label>
+                <input type="text" name="docente" id="docente" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Registrar</button>
+            </div>
+        </form>
+    </main>
+
+    <section class="container">
+        <h2>Lista de Cursos Registrados</h2>
+        {% if cursos %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Créditos</th>
+                        <th>Docente</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for curso in cursos %}
+                        <tr>
+                            <td>{{ curso.codigo }}</td>
+                            <td>{{ curso.nombre }}</td>
+                            <td>{{ curso.creditos }}</td>
+                            <td>{{ curso.docente }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay cursos registrados todavía.</p>
+        {% endif %}
+    </section>
+
+</body>
+</html>

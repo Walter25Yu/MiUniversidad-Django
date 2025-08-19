@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Matrícula</title>
+    <link rel="stylesheet" href="{% static 'academica/css/estilo.css' %}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="carrera-page">
+
+    <nav>
+        <div class="logo">
+            <h1>Mi Universidad</h1>
+        </div>
+        <ul class="menu">
+            <li><a href="{% url 'registrarCarrera' %}">Carrera</a></li>
+            <li><a href="{% url 'registrarEstudiante' %}">Estudiante</a></li>
+            <li><a href="{% url 'registrarCurso' %}">Curso</a></li>
+            <li><a href="{% url 'registrarMatricula' %}">Matrícula</a></li>
+        </ul>
+    </nav>
+
+    <main class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            <h2>Registro de Matrícula</h2>
+
+            <div class="form-group">
+                <label for="dni">DNI del Estudiante:</label>
+                <input type="text" id="dni" name="estudiante" required>
+            </div>
+
+            <div class="form-group" id="info-estudiante">
+                <label>Datos del Estudiante:</label>
+                <p><strong>Nombre:</strong> <span id="nombre-estudiante"></span></p>
+                <p><strong>Apellidos:</strong> <span id="apellidos-estudiante"></span></p>
+                <p><strong>Carrera:</strong> <span id="carrera-estudiante"></span></p>
+            </div>
+
+            <div class="form-group">
+                <label for="codigo">Código del Curso:</label>
+                <input type="text" id="codigo" name="curso" required>
+            </div>
+
+            <div class="form-group" id="info-curso">
+                <label>Datos del Curso:</label>
+                <p><strong>Nombre del curso:</strong> <span id="nombre-curso"></span></p>
+                <p><strong>Créditos:</strong> <span id="creditos-curso"></span></p>
+                <p><strong>Docente:</strong> <span id="docente-curso"></span></p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Registrar Matrícula</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        $(document).ready(function() {
+            $('#dni').on('input', function() {
+                const dni = $(this).val();
+                if (dni.length >= 4) {
+                    $.ajax({
+                        url: "{% url 'ajax_estudiante' %}",
+                        data: { dni: dni },
+                        dataType: 'json',
+                        success: function(data) {
+                            if (!data.error) {
+                                $('#nombre-estudiante').text(data.nombre);
+                                $('#apellidos-estudiante').text(data.apellidoPaterno + ' ' + data.apellidoMaterno);
+                                $('#carrera-estudiante').text(data.carrera);
+                            } else {
+                                $('#nombre-estudiante').text('');
+                                $('#apellidos-estudiante').text('');
+                                $('#carrera-estudiante').text('');
+                            }
+                        }
+                    });
+                }
+            });
+
+            $('#codigo').on('input', function() {
+                const codigo = $(this).val();
+                if (codigo.length >= 4) {
+                    $.ajax({
+                        url: "{% url 'ajax_curso' %}",
+                        data: { codigo: codigo },
+                        dataType: 'json',
+                        success: function(data) {
+                            if (!data.error) {
+                                $('#nombre-curso').text(data.nombre);
+                                $('#creditos-curso').text(data.creditos);
+                                $('#docente-curso').text(data.docente);
+                            } else {
+                                $('#nombre-curso').text('');
+                                $('#creditos-curso').text('');
+                                $('#docente-curso').text('');
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Estudiante</title>
+    <link rel="stylesheet" href="{% static 'Academica/css/estilo.css' %}">
+</head>
+<body class="estudiante-page">
+
+    <nav>
+        <div class="logo">
+            <h1>Mi Universidad</h1>
+        </div>
+        <ul class="menu">
+            <li><a href="{% url 'registrarEstudiante' %}">Estudiante</a></li>
+            <li><a href="{% url 'registrarCarrera' %}">Carrera</a></li>
+            <li><a href="{% url 'registrarCurso' %}">Curso</a></li>
+            <li><a href="{% url 'registrarMatricula' %}">Matrícula</a></li>
+        </ul>
+    </nav>
+
+    <main class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            <h2>Registrar Estudiante</h2>
+
+            <div class="form-group">
+                <label for="dni">DNI:</label>
+                <input type="text" name="dni" id="dni" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellidoPaterno">Apellido Paterno:</label>
+                <input type="text" name="apellidoPaterno" id="apellidoPaterno" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellidoMaterno">Apellido Materno:</label>
+                <input type="text" name="apellidoMaterno" id="apellidoMaterno" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nombres">Nombres:</label>
+                <input type="text" name="nombres" id="nombres" required>
+            </div>
+
+            <div class="form-group">
+                <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+                <input type="date" name="fechaNacimiento" id="fechaNacimiento" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sexo">Sexo:</label>
+                <select name="sexo" id="sexo" required>
+                    <option value="F">Femenino</option>
+                    <option value="M">Masculino</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="carrera">Carrera (código):</label>
+                <input type="text" name="carrera" id="carrera" required>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="vigencia" id="vigencia" checked>
+                    Vigente
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Registrar</button>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>
